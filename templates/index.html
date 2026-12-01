@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lead Workflow Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <p class="eyebrow">Portfolio Demo • Flask + SQLite</p>
+    <h1>Lead Workflow Dashboard</h1>
+    <p class="sub">Full-stack lead pipeline with workflow stages, activity log, duplicate-email guard, search/filter, and CSV export.</p>
+  </header>
+  <section class="stats" id="stats"></section>
+  <section class="grid">
+    <div class="card">
+      <div class="head"><h2>Add Lead</h2><span class="muted">Intake</span></div>
+      <form id="form" class="form">
+        <label>Name<input name="name" required></label>
+        <label>Email<input name="email" type="email" required></label>
+        <label>Source<select name="source"><option>Website</option><option>Referral</option><option>LinkedIn</option><option>Email</option><option>Other</option></select></label>
+        <label>Service<select name="service"><option>Web App</option><option>Scraping</option><option>Automation</option><option>Dashboard</option><option>Bug Fix</option></select></label>
+        <label>Notes<textarea name="notes" rows="3"></textarea></label>
+        <button class="primary" type="submit">Add lead</button>
+        <div id="msg" class="msg"></div>
+      </form>
+    </div>
+    <div class="card">
+      <div class="head row">
+        <div><h2>Leads</h2><span class="muted">Pipeline workflow</span></div>
+        <div class="filters">
+          <input id="q" placeholder="Search...">
+          <select id="fstatus"><option value="">All stages</option></select>
+          <a class="ghost" href="/api/export.csv">Export CSV</a>
+        </div>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Lead</th><th>Service</th><th>Source</th><th>Stage</th><th>Updated</th><th></th></tr></thead><tbody id="tbody"></tbody></table></div>
+    </div>
+  </section>
+  <section class="card" style="margin-top:16px;"><div class="head"><h2>Activity Log</h2><span class="muted" id="detailTitle">Select a lead</span></div><div id="detail" class="detail muted">Click View to see workflow history and add notes.</div></section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

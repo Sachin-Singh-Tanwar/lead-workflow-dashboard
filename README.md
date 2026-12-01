@@ -1,26 +1,27 @@
-# Lead Workflow Dashboard (Demo)
+# Lead Workflow Dashboard
 
-A local, browser-based demo dashboard for lead intake and pipeline tracking. Built with plain HTML/CSS/JS and `localStorage` — no backend or external API required.
+A full-stack Flask + SQLite demo app for managing leads through a workflow pipeline. Includes CRUD, stage transitions, activity log, notes, duplicate-email prevention, search/filter, dashboard stats, and CSV export.
 
 ![Lead Workflow Dashboard](screenshots/dashboard.png)
 
-## What it demonstrates
-- Clean dashboard UI and responsive layout
-- Lead intake form and pipeline/status management
-- Search/filter and client-side state persistence
-- Simple workflow-oriented product thinking
+## Features
+- **Lead intake:** create leads with name, email, source, service, notes
+- **Workflow stages:** New → Contacted → Qualified → Proposal → Won / Lost
+- **Activity log:** stage changes and notes recorded per lead
+- **Duplicate guard:** prevents duplicate lead email entries
+- **Search & filter:** by text and stage
+- **CSV export:** download leads as CSV
+- **Local persistence:** SQLite auto-created at `instance/app.db`
 
 ## Local run
-Option 1: open `index.html` directly in a browser.
-
-Option 2 (recommended): serve locally
 ```bash
-# Python
-python -m http.server 8080
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+python app.py
 ```
-Then open `http://127.0.0.1:8080`.
+Open `http://127.0.0.1:5003`.
 
 ## Notes
-- Demo data is stored in browser `localStorage`.
-- No real client data, credentials, or external services are used.
-- Intended as a portfolio/demo project.
+- Demo/portfolio project. No real client data, no external services.
